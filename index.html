@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English A1 Quiz</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+.quiz-box {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+}
+
+h2 {
+  text-align: center;
+}
+
+.question {
+  margin-bottom: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: none;
+  border-radius: 8px;
+  background: #2563eb;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1d4ed8;
+}
+
+.next-btn {
+  background: #22c55e;
+}
+
+.result {
+  text-align: center;
+}
+</style>
+</head>
+
+<body>
+
+<div class="quiz-box">
+  <h2>English Quiz (A1)</h2>
+  <div id="quiz"></div>
+  <button class="next-btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<script>
+const questions = [
+ {q:"1. She ___ to school every day.", options:["go","goes","going"], answer:1},
+ {q:"2. They ___ dinner now.", options:["have","has","are having"], answer:2},
+ {q:"3. My brother ___ football on Sundays.", options:["play","plays","playing"], answer:1},
+ {q:"4. Look! The baby ___.", options:["sleep","sleeps","is sleeping"], answer:2},
+ {q:"5. I ___ coffee in the morning.", options:["drink","drinks","am drinking"], answer:0},
+ {q:"6. We ___ in the park now.", options:["walk","walking","are walking"], answer:2},
+ {q:"7. He ___ English at the university.", options:["study","studies","studying"], answer:1},
+ {q:"8. They ___ to music every night.", options:["listens","listen","listening"], answer:1},
+ {q:"9. I ___ TV at the moment.", options:["watch","watching","am watching"], answer:2},
+ {q:"10. She ___ like coffee.", options:["don’t","doesn’t","isn’t"], answer:1},
+ {q:"11. The students ___ to school on Fridays.", options:["goes","go","are go"], answer:1},
+ {q:"12. He ___ breakfast every morning.", options:["have","has","having"], answer:1},
+ {q:"13. My friends ___ playing tennis now.", options:["is","are","be"], answer:1},
+ {q:"14. We ___ in Nasiriya.", options:["live","living","are live"], answer:0},
+ {q:"15. It ___ today.", options:["rain","is raining","rains"], answer:1},
+ {q:"16. My parents ___ TV in the evening.", options:["watches","watch","watching"], answer:1},
+ {q:"17. I ___ my homework every day.", options:["do","does","am doing"], answer:0},
+ {q:"18. The teacher ___ English.", options:["teach","teaches","teaching"], answer:1},
+ {q:"19. Right now, I ___ my friend on the phone.", options:["call","calls","am calling"], answer:2},
+ {q:"20. They ___ coffee.", options:["drink","drinks","are drinking"], answer:0}
+];
+
+let current = 0;
+let score = 0;
+
+function loadQuestion() {
+  const q = questions[current];
+  let html = `<div class="question"><p>${q.q}</p>`;
+  q.options.forEach((opt, i) => {
+    html += `<button onclick="checkAnswer(${i})">${opt}</button>`;
+  });
+  html += "</div>";
+  document.getElementById("quiz").innerHTML = html;
+}
+
+function checkAnswer(i) {
+  if (i === questions[current].answer) score++;
+  nextQuestion();
+}
+
+function nextQuestion() {
+  current++;
+  if (current < questions.length) {
+    loadQuestion();
+  } else {
+    document.getElementById("quiz").innerHTML = `
+      <div class="result">
+        <h3>Your Score</h3>
+        <p>${score} / ${questions.length}</p>
+      </div>`;
+    document.querySelector(".next-btn").style.display = "none";
+  }
+}
+
+loadQuestion();
+</script>
+
+</body>
+</html>
